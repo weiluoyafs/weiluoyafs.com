@@ -14,7 +14,7 @@ const OUT = process.argv[5] || "shot.png";
 const FULL = process.argv[6] === "full";
 const PORT = 9334;
 const CHROME = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const BASE = "http://127.0.0.1:8123";
+const BASE = process.env.SITE_BASE || "http://127.0.0.1:8123";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const userDataDir = path.join(os.tmpdir(), "chrome-veloria-shot");
