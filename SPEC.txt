@@ -1,0 +1,194 @@
+你是一名资深前端工程师，需要在一次会话中完整构建一个企业官网。
+
+===========================================================
+【可复用标注 · 全局规则（对每个文件都适用）】
+===========================================================
+本项目中以下内容"只生成一次"，其他文件一律通过路径引用或 JS 注入，禁止重复输出：
+
+[复用-A] CSS —— 只写在 css/style.css 一次
+  复用范围：全部变量、排版、组件、动画工具类、页面区块、响应式。
+  其他所有 HTML 只允许写：<link rel="stylesheet" href="css/style.css">
+  禁止任何 HTML 内含 <style> 或 style 属性（除非极个别动态定位，需注释说明）。
+
+[复用-B] JS —— 只写在 js/main.js 一次
+  复用范围：页头注入、页脚注入、SEO 配置与注入、JSON-LD、动画观察器、Sprite 加载、导航开关、表单校验、新闻筛选、返回顶部。
+  其他所有 HTML 只允许写：<script src="js/main.js" defer></script>
+  禁止任何 HTML 内含 <script> 逻辑（除引用 main.js 外）。
+
+[复用-C] 页头 —— 只在 js/main.js 中定义一次
+  每个 HTML 的 <body> 顶部只放占位：<header id="site-header"></header>
+  禁止任何 HTML 内写具体导航标记。
+
+[复用-D] 页脚 —— 只在 js/main.js 中定义一次（含隐私/服务协议入口 + 全部公司信息 + 年份）
+  每个 HTML 的 <body> 底部只放占位：<footer id="site-footer"></footer>
+  禁止任何 HTML 内写具体页脚标记。
+
+[复用-E] SVG Sprite —— 只写在 images/sprite.svg 一次
+  所有图标/LOGO/吉祥物定义在此。
+  其他文件引用：<svg><use href="#id"></use></svg> 或 [data-mascot="cat"]（由 main.js 解析）。
+  禁止在 HTML 内直接内联 SVG 绘图代码（除 <use> 引用外）。
+
+[复用-F] SEO 静态兜底 —— 每个 HTML 的 <head> 只写最小 meta（title/description/canonical/og/twitter）
+  动态覆盖逻辑只在 js/main.js 的 SEO 配置对象中写一次。
+  禁止在各 HTML 重复写完整 OG/JSON-LD。
+
+[复用-G] 动画 —— 只在 css/style.css 定义工具类与 @keyframes
+  HTML 中只加 class：.reveal / .fade-up / .stagger 等。
+  禁止在 HTML 内重复写 @keyframes 或自定义动画。
+
+[复用-H] 图片资源 —— 一律 <img src="images/xxx.png"> 占位。禁止 base64、禁止内联 SVG 大图。
+
+[复用-I] 法律条款结构 —— 隐私与服务协议各自独立文件；公共排版只写在 css/style.css 的 .legal 区块（复用-A 内）。
+  HTML 只写内容结构，不加样式。广告平台、广告形式、地区权利等用表格结构化输出。
+
+[复用-J] 分隔与续写 —— 每个文件用 === FILENAME: 路径 === 分隔。
+  截断时回复"从以下文件继续: <文件名>"，只续写下一个文件。
+
+【统一占位符（生成时使用，实际值由 main.js 注入）】
+  {{HEADER}}      → <header id="site-header"></header>
+  {{FOOTER}}      → <footer id="site-footer"></footer>
+  {{COMPANY_NAME}}     = HK ENIX CO., LIMITED
+  {{ADDRESS}}          = Room 1011, 10/F, The Cloud, 111 Tung Chau Street, Tai Kok Tsui, Hong Kong
+  {{WEBSITE}}          = hkheng.com
+  {{EMAIL_SUPPORT}}    = support@hkheng.com
+  {{EMAIL_ACCOUNT}}    = liuxiang@hkheng.com
+
+===========================================================
+【全局技术规则】
+===========================================================
+- 只输出文件内容，不要解释、不要总结、不要复述需求、不要使用 markdown 代码围栏。
+- 每个文件之间必须用单独一行分隔：=== FILENAME: 路径 ===
+- 技术栈：纯 HTML5 + CSS3 + 原生 JavaScript + 内联 SVG。禁止任何框架、构建工具、第三方库。
+- 全站必须使用英文。
+- 项目根目录结构：/css、/js、/images。
+- 首页必须能以 "/" 访问且不带 index.html（由 .htaccess 处理）。所有 canonical URL 使用 https://hkheng.com/，且绝不包含 index.html。
+- 每个页面页脚必须包含隐私协议与服务协议入口（由 [复用-D] 自动包含）。
+- 动画丰富但必须复用工具类，兼容 prefers-reduced-motion。
+- 全站穿插可爱动物与表情吉祥物（通过 [复用-E] 的 [data-mascot] 或 <use>）。
+- 公司信息逐字保留，不得省略：
+  Company: {{COMPANY_NAME}}
+  Office: {{ADDRESS}}
+  Website: {{WEBSITE}}
+  Business support: {{EMAIL_SUPPORT}}
+  Key accounts: {{EMAIL_ACCOUNT}}
+- 业务范围逐字整合进业务服务与 App 介绍：
+  import/export of various goods; international trade; business information consulting; enterprise management advisory; project investment planning; goods wholesale and retail; supply chain management.
+- 移动端管理应用：面向 Google Play 与 Apple App Store 发布，作为一等业务整合，覆盖上述全部业务范围。
+
+===========================================================
+【视觉风格 —— 只参考对象，不预设具体 CSS】
+===========================================================
+- 视觉风格参照：领克汽车官网（Lynk & Co 官方站点）的整体气质——大胆、现代、富有动效、专业又带趣味。
+- 本脚本不规定任何具体配色、色值、字体、圆角、阴影、间距等 CSS 细节。
+- 请在 css/style.css 中自行定义一套与之气质相符的设计系统（CSS 变量 + 组件），并在全站统一复用。
+- 品牌色、强调色、背景色等一律由你根据"企业官网"定位自行决定，不沿用任何外部品牌色。
+- 动画与交互要丰富，但必须通过 [复用-G] 的工具类实现，不写零散动画。
+
+===========================================================
+【输出顺序 —— 严格按以下顺序逐个文件输出】
+===========================================================
+
+=== FILENAME: css/style.css ===
+[复用-A：全站唯一样式表，此处一次写全]
+内容：
+1) 你自行确定的设计系统：CSS 变量（颜色、间距、圆角、阴影、时间、z-index）——不预设具体色值，请按企业官网气质定义。
+2) Reset + 基础排版 + 容器 + 网格工具 + 区块间距。
+3) [复用-C 页头样式] 吸顶、模糊、移动端汉堡菜单、激活态。
+4) [复用-D 页脚样式] 多列 + 法律链接行。
+5) 按钮、卡片、区块标题、徽章、标签、表单、表格。
+6) [复用-G 动画] 全部动画工具类 + @keyframes：.reveal .fade-up .fade-in .slide-left .slide-right .zoom-in .float .bounce .pulse .wiggle .spin-slow .stagger>*，以及 .reveal.in 和 prefers-reduced-motion 守卫。
+7) 页面区块：hero、services 网格、app 高亮（手机模型）、统计、culture 时间线、news 列表、contact 网格、[复用-I] 法律文档排版 .legal h2/h3/p/ul/ol/table。
+8) 吉祥物尺寸 + 悬停交互。
+9) 响应式断点 1024/768/480。
+
+=== FILENAME: js/main.js ===
+[复用-B：全站唯一 JS]
+职责：
+A) [复用-C] 注入共享页头（LOGO 使用 <use href="#logo">，导航：Home、Services、Culture、News、Contact）。
+B) [复用-D] 注入共享页脚：{{COMPANY_NAME}}、{{ADDRESS}}、{{WEBSITE}}、{{EMAIL_SUPPORT}}、{{EMAIL_ACCOUNT}}，加 Privacy Policy 与 Terms of Service 链接，加当前年份。
+C) [复用-F] SEO 配置对象，按路径键：/、/services.html、/culture.html、/news.html、/contact.html、/privacy.html、/terms.html。每项含 title、description、canonical（https://hkheng.com/... 不含 index.html）、og、twitter。DOMContentLoaded 时应用。注入 JSON-LD Organization（name、url、address、email、sameAs）。
+D) [复用-G] IntersectionObserver：为 .reveal 加 .in，支持 .stagger 子元素延迟。
+E) [复用-E] Sprite 加载：fetch images/sprite.svg 一次并注入 body，替换 [data-mascot] 为 <svg><use href="#id"></svg>；失败优雅降级。
+F) 移动端导航开关、平滑锚点滚动、返回顶部、新闻筛选（[data-filter]）、联系表单校验。
+G) 按 location.pathname 判定激活导航；"/" 与 "/index.html" 均视为 Home。
+H) 本文件不涉及 app-ads.txt。
+
+=== FILENAME: images/sprite.svg ===
+[复用-E：全站唯一 SVG sprite]
+单个 <svg>，包含 <symbol>，图标 viewBox 0 0 24 24，吉祥物 viewBox 0 0 64 64。合理处使用 currentColor。
+图标：logo、menu、close、arrow-right、arrow-up、mail、phone、map-pin、globe、chart、cart、truck、shield、star、check、play、download、apple、google-play、mobile-app、settings、users、briefcase、layers。
+吉祥物：cat、dog、fox、panda、rabbit、bear、owl、penguin、smile、heart-eyes、wink、thumbs-up、party、rocket-cat。友好圆润可爱。
+
+=== FILENAME: index.html ===
+[复用-C/D 占位 + 复用-A/B 引用 + 复用-F 最小静态 meta]
+data-page="home"。
+主要区块：hero（全球贸易 + 移动端管理应用、CTA、漂浮吉祥物、images/hero.png）；业务预览网格链接到 services.html，覆盖全部 8 项业务；移动应用高亮（App Store + Google Play 徽章 <use>、功能列表、手机模型 images/app-phone.png、吉祥物）；统计；culture 预告；最新 news 预告；contact CTA。全程使用 [复用-G] 的 .reveal/.stagger。
+
+=== FILENAME: services.html ===
+[复用-C/D 占位 + 复用-A/B 引用 + 复用-F 静态 meta]
+data-page="services"。
+区块：页面 hero；核心业务网格（全部 8 项业务逐字）；"Mobile Management App" 整合区块（Google Play + App Store <use>、覆盖全部业务线、功能：real-time orders、inventory、supply chain tracking、consulting dashboard、investment planning、wholesale/retail management；截图 images/app-1.png、images/app-2.png；下载徽章）；流程步骤；FAQ 卡片；CTA。吉祥物 + [复用-G]。
+
+=== FILENAME: culture.html ===
+[复用-C/D 占位 + 复用-A/B 引用 + 复用-F 静态 meta]
+data-page="culture"。
+区块：hero；使命/愿景/价值观卡片；里程碑时间线（.stagger）；带吉祥物的团队精神；简短全球合规/CSR 说明并链接法律页；CTA。
+
+=== FILENAME: news.html ===
+[复用-C/D 占位 + 复用-A/B 引用 + 复用-F 静态 meta]
+data-page="news"。
+区块：hero；带 [data-filter] 的筛选标签；8 条示例新闻网格（标题、日期、分类、摘要、缩略图 images/news-1.png..news-8.png）带悬停动画；分页 UI；CTA。静态标记，筛选逻辑由 [复用-B] 处理。
+
+=== FILENAME: contact.html ===
+[复用-C/D 占位 + 复用-A/B 引用 + 复用-F 静态 meta]
+data-page="contact"。
+区块：hero；联系卡片含全部逐字信息（{{ADDRESS}}、{{COMPANY_NAME}}、{{WEBSITE}}、{{EMAIL_SUPPORT}}、{{EMAIL_ACCOUNT}}）作为 mailto；联系表单（姓名、邮箱、公司、留言、同意复选框并链接隐私/服务协议）；地图占位 images/map.png；吉祥物；CTA。
+
+=== FILENAME: privacy.html ===
+[复用-C/D 占位 + 复用-A/B 引用 + 复用-F 静态 meta]
+[复用-I：只写内容结构，样式复用 .legal]
+data-page="legal"。<article class="legal"> 包含完整章节，不得省略：
+1 引言与适用范围（网站 + App Store/Google Play 移动应用）。
+2 我们收集的数据（账户、设备、使用、可选位置、广告标识符）。
+3 数据使用方式。
+4 合法性依据表格，覆盖 GDPR、UK GDPR、CCPA/CPRA 及其他美国州法、LGPD（巴西）、PIPEDA（加拿大）、澳大利亚隐私原则、PDPA（新加坡）、PDPB/DPDP（印度）、日本 APPI、韩国 PIPA 及其他主要地区。
+5 共享与处理者。
+6 国际传输。
+7 保留期限。
+8 安全。
+9 广告与变现（详细）：App 集成第三方广告 SDK，可能展示开屏广告、激励视频广告、插屏广告、Banner 广告。提供表格，平台名称 + 用途 + 退出链接，至少包含：Google AdMob、Google Ad Manager、Meta Audience Network、Unity Ads、AppLovin、ironSource (LevelPlay)、Vungle/Liftoff、Pangle (TikTok for Business)、Mintegral、Chartboost、AdColony、InMobi、Amazon Ads、Digital Turbine、Smaato、Fyber、Ogury、Criteo、Teads、Moloco、PubMatic、Magnite。覆盖个性化与非个性化广告、GDPR/CCPA 同意、Apple ATT、AAID/IDFA。
+10 广告形式说明（开屏、激励视频、插屏、Banner）+ 用户控制。
+11 Cookie 及类似技术。
+12 按地区权利表格（欧盟/英国、美国各州、巴西、加拿大、澳大利亚、新加坡、日本、韩国、印度、其他），行使方式 {{EMAIL_SUPPORT}}。
+13 儿童隐私与年龄政策（13/16 岁以下、COPPA、GDPR-K、应用商店年龄分级）。
+14 应用商店合规（Apple App Store Review Guidelines、Google Play Data Safety、Families policy）。
+15 Do Not Track / Global Privacy Control。
+16 政策变更。
+17 联系方式：{{EMAIL_SUPPORT}}、{{EMAIL_ACCOUNT}}、{{ADDRESS}}。
+18 生效日期占位。
+结尾 </body></html>。
+
+=== FILENAME: terms.html ===
+[复用-C/D 占位 + 复用-A/B 引用 + 复用-F 静态 meta]
+[复用-I：只写内容结构，样式复用 .legal]
+data-page="legal"。<article class="legal"> 包含完整章节，不得省略：
+1 接受条款。2 资格与年龄（18+ 或法定成年年龄；未成年人须监护人同意）。3 账户与 App 使用（App Store/Google Play 分发）。4 服务说明（全部 8 项业务逐字 + 移动端管理应用）。5 许可与可接受使用。6 知识产权。7 购买、费用、订阅、退款按商店政策。8 第三方服务与广告（引用广告平台与应用商店）。9 免责声明。10 责任限制。11 赔偿。12 终止。13 适用法律与争议（香港特别行政区）+ 仲裁说明。14 国际与出口合规（制裁、海关）。15 应用商店条款优先（Apple/Google）。16 变更。17 可分割性、完整协议、转让、弃权。18 联系方式 + 隐私政策链接。
+结尾 </body></html>。
+
+=== FILENAME: robots.txt ===
+Allow all；Sitemap: https://hkheng.com/sitemap.xml
+
+=== FILENAME: sitemap.xml ===
+合法 XML，URL：https://hkheng.com/、/services.html、/culture.html、/news.html、/contact.html、/privacy.html、/terms.html。
+
+=== FILENAME: .htaccess ===
+将 /index.html 301 重定向到 /。强制 HTTPS。自定义 404。为 css/js/images 启用 gzip + 缓存头。
+
+=== FILENAME: app-ads.txt ===
+空文件。只输出文件名分隔行，内容留空。
+
+===========================================================
+【结束规则】
+===========================================================
+最后一个文件输出完毕后，只输出一行：DONE。
+若输出被截断，请在完整文件边界处停止。我会回复"从以下文件继续: <文件名>"，你只从下一个文件续写，绝不重新生成任何更早的文件。

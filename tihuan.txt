@@ -1,0 +1,26 @@
+# ===== 公司信息 =====
+HK ENIX CO., LIMITED
+→ 替换为：Veloria Apparel Co., Limited
+
+Room 1011, 10/F, The Cloud, 111 Tung Chau Street, Tai Kok Tsui, Hong Kong
+→ 替换为：ROOM 18 2/F, TUSPARK, 118 WAI YIP STREET, KWUN TONG, HONG KONG
+
+hkheng.com
+→ 替换为：weiluoyafs.com
+
+support@hkheng.com
+→ 替换为：support@weiluoyafs.com
+
+liuxiang@hkheng.com
+→ 替换为：baojiahao@weiluoyafs.com
+
+
+# ===== 业务范围 =====
+import/export of various goods; international trade; business information consulting; enterprise management advisory; project investment planning; goods wholesale and retail; supply chain management.
+→ 替换为：Wholesale, retail and import & export of garments, shoes, hats, leather goods, textiles and general merchandise; garment design and product development; brand operation planning; marketing consultation; supply chain management.
+
+
+# ===== 视觉风格与设计系统（不预设具体 CSS） =====
+【当前脚本默认风格】：参考 Lynk & Co 官网气质（大胆、现代、动效丰富、专业带趣味）
+→ 修改为：比亚迪汽车官网
+

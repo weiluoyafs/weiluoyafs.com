@@ -1,0 +1,17 @@
+# Local preview artefacts (screenshots captured during verification)
+.preview/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Never commit credentials
+.env
+.env.*
+*.pem
+*.key
+_*.txt
+!app-ads.txt
+!robots.txt
