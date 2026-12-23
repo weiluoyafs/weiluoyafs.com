@@ -84,6 +84,18 @@
       .replace(/"/g, "&quot;");
   }
 
+  /* Resolve the current page from its LAST path segment, so the same build
+     works at the domain root ("/services.html") and under a sub-path
+     ("/repo/services.html", e.g. GitHub Pages project sites). */
+  function currentPageKey() {
+    var path = window.location.pathname.replace(/\\/g, "/");
+    var file = path.substring(path.lastIndexOf("/") + 1);
+    if (!file || file === "index.html") {
+      return "/";
+    }
+    return "/" + file;
+  }
+
   /* ---------------------------------------------------------------------
      2. HEADER INJECTION  [reuse-C]
      --------------------------------------------------------------------- */
@@ -321,12 +333,7 @@
   }
 
   function applySeo() {
-    var path = window.location.pathname.replace(/\\/g, "/");
-    var key = path;
-    if (path === "" || path === "/") {
-      key = "/";
-    }
-    var cfg = SEO[key] || SEO["/"];
+    var cfg = SEO[currentPageKey()] || SEO["/"];
 
     document.title = cfg.title;
 
@@ -532,15 +539,8 @@
   }
 
   function setActiveNav() {
-    var path = window.location.pathname.replace(/\\/g, "/");
-    var file = path.substring(path.lastIndexOf("/") + 1);
-    var current = "home";
-    if (file && file !== "index.html") {
-      current = file.replace(/\.html$/, "");
-    }
-    if (path === "/" || file === "" || file === "index.html") {
-      current = "home";
-    }
+    var key = currentPageKey();
+    var current = key === "/" ? "home" : key.replace(/^\//, "").replace(/\.html$/, "");
 
     var links = document.querySelectorAll(".nav__link[data-nav-key]");
     for (var i = 0; i < links.length; i += 1) {
